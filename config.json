@@ -1,0 +1,29 @@
+{
+  "characteristics": [
+    "Focus & Attention",
+    "Social Communication",
+    "Sensory Processing",
+    "Executive Function",
+    "Pattern Recognition",
+    "Detail Orientation",
+    "Creative Thinking",
+    "Routine & Structure",
+    "Emotional Regulation",
+    "Information Processing"
+  ],
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "labels": {
+      "1": "Low",
+      "2": "Below Average", 
+      "3": "Average",
+      "4": "Above Average",
+      "5": "High"
+    }
+  },
+  "metadata": {
+    "title": "Neurodiversity Characteristics Assessment",
+    "description": "Rate each characteristic on a scale of 1-5 based on typical patterns and strengths"
+  }
+}

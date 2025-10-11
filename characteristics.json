@@ -1,0 +1,52 @@
+{
+  "Focus & Attention": {
+    "name": "Focus & Attention",
+    "description": "Ability to concentrate on tasks and maintain attention over time",
+    "tooltip": "This includes sustained attention, selective attention, and the ability to filter distractions. Some individuals may have hyperfocus abilities in areas of interest while struggling with routine tasks."
+  },
+  "Social Communication": {
+    "name": "Social Communication",
+    "description": "Skills in verbal and non-verbal social interaction",
+    "tooltip": "Encompasses understanding social cues, body language, tone of voice, and adapting communication style to different contexts. May include direct communication preferences and literal interpretation of language."
+  },
+  "Sensory Processing": {
+    "name": "Sensory Processing",
+    "description": "How the nervous system processes sensory information",
+    "tooltip": "Includes sensitivity to light, sound, touch, taste, and smell. Can involve both hypersensitivity (over-responsiveness) and hyposensitivity (under-responsiveness) to various sensory inputs."
+  },
+  "Executive Function": {
+    "name": "Executive Function",
+    "description": "Mental skills for planning, organizing, and task management",
+    "tooltip": "Includes working memory, flexible thinking, self-control, time management, and the ability to plan and prioritize tasks. Essential for goal-directed behavior and problem-solving."
+  },
+  "Pattern Recognition": {
+    "name": "Pattern Recognition",
+    "description": "Ability to identify patterns, systems, and connections",
+    "tooltip": "Skill in recognizing recurring themes, logical sequences, and systematic relationships in data, behavior, or environments. Often a strength in neurodiverse individuals."
+  },
+  "Detail Orientation": {
+    "name": "Detail Orientation",
+    "description": "Attention to fine details and accuracy",
+    "tooltip": "The tendency to notice small details others might miss, preference for precision, and thoroughness in work. Can be both a strength for quality and a challenge for time management."
+  },
+  "Creative Thinking": {
+    "name": "Creative Thinking",
+    "description": "Innovative and divergent thinking abilities",
+    "tooltip": "Capacity for original ideas, thinking outside conventional boundaries, and approaching problems from unique angles. Often includes strong imagination and artistic abilities."
+  },
+  "Routine & Structure": {
+    "name": "Routine & Structure",
+    "description": "Preference for predictability and organized environments",
+    "tooltip": "Need for consistent schedules, clear expectations, and structured environments. Changes to routine may cause stress, while structure can enhance performance and comfort."
+  },
+  "Emotional Regulation": {
+    "name": "Emotional Regulation",
+    "description": "Managing and expressing emotions appropriately",
+    "tooltip": "Ability to recognize, understand, and manage emotional responses. Includes coping with stress, adapting to change, and recovering from emotional challenges."
+  },
+  "Information Processing": {
+    "name": "Information Processing",
+    "description": "Speed and style of processing new information",
+    "tooltip": "How quickly and in what manner new information is understood and integrated. May involve preferences for visual, auditory, or kinesthetic learning styles and processing speeds."
+  }
+}

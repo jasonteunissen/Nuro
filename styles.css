@@ -1,0 +1,450 @@
+/* CSS Variables for theming */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #cccccc;
+    --panel-bg: #ffffff;
+    --chart-bg: #f5f5f5;
+    --header-border: #cccccc;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #ffffff;
+    --border-color: #444444;
+    --panel-bg: #2d2d2d;
+    --chart-bg: #0f0f0f;
+    --header-border: #444444;
+}
+
+/* Reset and base wireframe styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main container - full screen */
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header - minimal */
+header {
+    text-align: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--header-border);
+    background-color: var(--bg-color);
+    position: relative;
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+header p {
+    font-size: 0.9rem;
+}
+
+/* Main content area */
+main {
+    flex: 1;
+    position: relative;
+    display: flex;
+}
+
+/* Side panel - hidden by default (mobile/tablet) */
+.controls {
+    position: fixed;
+    top: 0;
+    left: -400px;
+    width: 400px;
+    height: 100vh;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    transition: left 0.3s ease, background-color 0.3s ease;
+    z-index: 20;
+    overflow-y: auto;
+    padding-top: 80px;
+}
+
+.controls.open {
+    left: 0;
+}
+
+/* Panel toggle button */
+.panel-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--panel-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 30;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode toggle button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--panel-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 30;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Visualization area - full screen */
+.chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--chart-bg);
+    transition: background-color 0.3s ease;
+}
+
+.spider-chart {
+    width: 400px;
+    height: 400px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel-bg);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    color: var(--text-color);
+}
+
+/* Panel sections */
+.profile-section,
+.rating-section,
+.team-section,
+.data-section {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+
+.profile-section h2,
+.rating-section h2,
+.team-section h2,
+.data-section h2 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.25rem;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Footer */
+footer {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+}
+
+/* Overlay when panel is open */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.3);
+    z-index: 15;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .controls {
+        width: 300px;
+        left: -300px;
+    }
+    
+    .spider-chart {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+/* Expandable Tooltip Styles */
+.rating-item {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.rating-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-preview {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: normal;
+    margin-left: 0.5rem;
+    font-style: italic;
+}
+
+[data-theme="dark"] .tooltip-preview {
+    color: #aaa;
+}
+
+.tooltip-toggle {
+    background: none;
+    border: none;
+    color: #007acc;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 0.5rem;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .tooltip-toggle {
+    color: #4fc3f7;
+}
+
+.tooltip-toggle:hover {
+    opacity: 0.8;
+}
+
+.tooltip-expanded {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+    margin-top: 0.25rem;
+    max-width: 350px;
+}
+
+[data-theme="dark"] .tooltip-expanded {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.tooltip-expanded.show {
+    display: block;
+    animation: tooltipFadeIn 0.2s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tooltip-close {
+    float: right;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    opacity: 0.6;
+}
+
+.tooltip-close:hover {
+    opacity: 1;
+}
+
+.rating-input {
+    width: 60px;
+    padding: 0.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+/* Profile List Styles */
+.profile-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.profile-item:hover {
+    background: var(--chart-bg);
+    border-color: #007acc;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] .profile-item:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.profile-item.selected {
+    background: #007acc;
+    color: white;
+    border-color: #005a9e;
+}
+
+.profile-item.selected:hover {
+    background: #005a9e;
+    transform: translateY(-1px);
+}
+
+.profile-name {
+    font-weight: 500;
+    flex: 1;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.profile-item:hover .profile-actions {
+    opacity: 1;
+}
+
+.profile-item.selected .profile-actions {
+    opacity: 1;
+}
+
+.delete-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: inherit;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 59, 48, 0.8);
+    border-color: rgba(255, 59, 48, 1);
+    color: white;
+    transform: scale(1.1);
+}
+
+.profile-item:not(.selected) .delete-btn {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: #ff3b30;
+}
+
+.profile-item:not(.selected) .delete-btn:hover {
+    background: #ff3b30;
+    border-color: #ff3b30;
+    color: white;
+}
+
+/* Desktop grid layout */
+@media (min-width: 1024px) {
+    main {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 0;
+        height: 100%;
+    }
+    
+    .controls {
+        position: static;
+        left: auto;
+        width: auto;
+        height: calc(100vh - 80px); /* Account for header height */
+        padding-top: 1rem;
+        border-right: 1px solid var(--border-color);
+        overflow-y: auto;
+        background: var(--panel-bg);
+        transition: background-color 0.3s ease;
+        z-index: auto;
+        grid-column: 1;
+    }
+    
+    .chart-container {
+        grid-column: 2;
+        height: calc(100vh - 80px); /* Account for header height */
+    }
+    
+    .panel-toggle {
+        display: none;
+    }
+    
+    .overlay {
+        display: none;
+    }
+}

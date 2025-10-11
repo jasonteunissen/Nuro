@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuro - Neurodiversity Assessment Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nuro</h1>
+            <p>Neurodiversity Assessment & Visualization Platform</p>
+        </header>
+
+        <!-- Panel toggle button -->
+        <button class="panel-toggle" onclick="togglePanel()">☰</button>
+
+        <!-- Dark mode toggle button -->
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+
+        <!-- Overlay for mobile -->
+        <div class="overlay" onclick="closePanel()"></div>
+
+        <main>
+            <!-- Hidden side panel -->
+            <div class="controls" id="controlPanel">
+                <div class="profile-section">
+                    <h2>Profile Management</h2>
+                    <div class="profile-form">
+                        <input type="text" id="profileName" placeholder="Enter profile name..." />
+                        <button id="createProfile">Create Profile</button>
+                    </div>
+                    <div class="profile-list">
+                        <h3>Your Profiles</h3>
+                        <div id="profilesList">No profiles created yet</div>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <h2>Rate Characteristics</h2>
+                    <div id="ratingsForm">Select a profile to start rating characteristics</div>
+                    <button id="saveRatings">Save Ratings</button>
+                </div>
+
+                <div class="team-section">
+                    <h2>Team Analysis</h2>
+                    <div id="teamSelection">No profiles available for team analysis</div>
+                    <button id="showTeamChart">Show Team Chart</button>
+                </div>
+
+                <div class="data-section">
+                    <h2>Data Management</h2>
+                    <button id="exportData">Export to CSV</button>
+                    <textarea id="importData" placeholder="Paste CSV data here to import profiles..."></textarea>
+                    <button id="importButton">Import Data</button>
+                </div>
+            </div>
+
+            <!-- Full-screen visualization -->
+            <div class="chart-container">
+                <div id="spiderChart" class="spider-chart">
+                    <p>Create a profile and add ratings to see your neurodiversity chart</p>
+                </div>
+                <div class="chart-legend" id="chartLegend"></div>
+            </div>
+        </main>
+
+        <!-- Tiny footer -->
+        <footer>
+            Built with ❤️ for neurodiversity awareness
+        </footer>
+    </div>
+
+    <script>
+        // Panel toggle functionality
+        function togglePanel() {
+            const panel = document.getElementById('controlPanel');
+            const overlay = document.querySelector('.overlay');
+            
+            panel.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function closePanel() {
+            const panel = document.getElementById('controlPanel');
+            const overlay = document.querySelector('.overlay');
+            
+            panel.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        // Dark mode toggle functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const currentTheme = html.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                html.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme on page load
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if (savedTheme === 'dark') {
+                html.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                themeToggle.textContent = '🌙';
+            }
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', loadTheme);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
