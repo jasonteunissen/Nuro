@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Guideline Archetypes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+    .page-header p {
+      font-size: 1rem;
+      color: #9ca3c8;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Archetype tabs (stub for future archetypes) ── */
+    .archetype-nav {
+      background: #111827;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      border-bottom: 1px solid #2d3748;
+    }
+    .archetype-nav button {
+      padding: 0.9rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .archetype-nav button.active {
+      color: #a78bfa;
+      border-bottom-color: #a78bfa;
+    }
+    .archetype-nav button:hover:not(.active) { color: #e5e7eb; }
+
+    /* ── Main content ── */
+    .main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── Sage hero banner ── */
+    .archetype-hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8e 60%, #1a4a7a 100%);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      color: #fff;
+    }
+    .archetype-hero h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .archetype-hero .tagline {
+      font-size: 0.95rem;
+      color: #93c5fd;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .archetype-hero p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #bfdbfe;
+      max-width: 560px;
+    }
+    .archetype-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .archetype-badge-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #93c5fd;
+    }
+    .archetype-badge-value {
+      font-size: 0.85rem;
+      color: #dbeafe;
+      line-height: 1.4;
+    }
+
+    /* ── Traits pills ── */
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .trait-pill {
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Section heading ── */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .section-heading h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .section-heading span {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      background: #e5e7eb;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    /* ── Brand grid ── */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ── OG-style preview card ── */
+    .brand-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .brand-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    /* Card header — coloured strip with brand initial */
+    .card-header {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-initial {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: -0.03em;
+      z-index: 1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      user-select: none;
+    }
+    .card-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 1rem 1.1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.35rem;
+    }
+    .card-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.35;
+    }
+    .card-desc {
+      font-size: 0.8rem;
+      color: #6b7280;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* Card footer — URL strip */
+    .card-url {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      padding: 0.5rem 1.1rem 0.75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 1px solid #f3f4f6;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 640px) {
+      .archetype-hero {
+        grid-template-columns: 1fr;
+      }
+      .archetype-badge {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+        min-width: 0;
+      }
+      .brand-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Brand Guideline Archetypes</h1>
+    <p>A curated directory of publicly available brand guidelines, organised by the 12 Jungian brand archetypes.</p>
+  </header>
+
+  <nav class="archetype-nav">
+    <button>Innocent</button>
+    <button>Explorer</button>
+    <button class="active">Sage</button>
+    <button>Hero</button>
+    <button>Outlaw</button>
+    <button>Magician</button>
+    <button>Regular Guy</button>
+    <button>Lover</button>
+    <button>Jester</button>
+    <button>Caregiver</button>
+    <button>Creator</button>
+    <button>Ruler</button>
+  </nav>
+
+  <div class="main">
+
+    <div class="archetype-hero">
+      <div>
+        <h2>The Sage</h2>
+        <p class="tagline">"The truth will set you free."</p>
+        <p>Sage brands are driven by a desire to understand the world and share that understanding with others. They position themselves as trusted sources of insight, knowledge, and expertise — helping audiences find clarity in complexity. At their best, Sage brands are knowledgeable, thoughtful, and credible. At their worst, they risk becoming dogmatic or overly analytical.</p>
+      </div>
+      <div class="archetype-badge">
+        <div>
+          <div class="archetype-badge-label">Core desire</div>
+          <div class="archetype-badge-value">Find truth &amp; share wisdom</div>
+        </div>
+        <div>
+          <div class="archetype-badge-label">Core fear</div>
+          <div class="archetype-badge-value">Deception or ignorance</div>
+        </div>
+        <div>
+          <div class="archetype-badge-label">Brand gift</div>
+          <div class="archetype-badge-value">Intelligence &amp; expertise</div>
+        </div>
+        <div>
+          <div class="archetype-badge-label">Fits best for</div>
+          <div class="archetype-badge-value">Education, research, media, consultancy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traits">
+      <span class="trait-pill">Knowledgeable</span>
+      <span class="trait-pill">Analytical</span>
+      <span class="trait-pill">Trustworthy</span>
+      <span class="trait-pill">Objective</span>
+      <span class="trait-pill">Thoughtful</span>
+      <span class="trait-pill">Credible</span>
+      <span class="trait-pill">Informative</span>
+      <span class="trait-pill">Authoritative</span>
+    </div>
+
+    <div class="section-heading">
+      <h3>Sage Brand Guidelines</h3>
+      <span>20 guides</span>
+    </div>
+
+    <div class="brand-grid">
+
+      <a class="brand-card" href="https://about.google/brand-resource-center/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #4285F4, #34A853);">
+          <span class="card-initial">G</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Google</div>
+          <div class="card-title">Brand Resource Center</div>
+          <div class="card-desc">Comprehensive guidelines for presenting Google's brand across all touchpoints — logos, colors, typography, and co-branding standards for partners worldwide.</div>
+        </div>
+        <div class="card-url">about.google/brand-resource-center</div>
+      </a>
+
+      <a class="brand-card" href="https://www.ibm.com/design/language/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #0F62FE, #0043CE);">
+          <span class="card-initial">IBM</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">IBM</div>
+          <div class="card-title">IBM Design Language</div>
+          <div class="card-desc">Guidance and assets used to express the IBM brand in products, communications, marketing, events, and digital experiences — from iconography to motion.</div>
+        </div>
+        <div class="card-url">ibm.com/design/language</div>
+      </a>
+
+      <a class="brand-card" href="https://stylemanual.ngs.org/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #2a2a2a, #555);">
+          <span class="card-initial" style="color: #FFCC00;">NGS</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">National Geographic</div>
+          <div class="card-title">NGS Official Style Manual</div>
+          <div class="card-desc">Official brand assets and style guidance for the National Geographic Society, built on 130+ years of iconic storytelling — from the yellow border to photography standards.</div>
+        </div>
+        <div class="card-url">stylemanual.ngs.org</div>
+      </a>
+
+      <a class="brand-card" href="https://www.bbc.co.uk/gel" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #BB1919, #8A0000);">
+          <span class="card-initial">BBC</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">BBC</div>
+          <div class="card-title">GEL — Global Experience Language</div>
+          <div class="card-desc">BBC's design system that unifies the visual language, patterns, and components across all BBC products and digital services worldwide.</div>
+        </div>
+        <div class="card-url">bbc.co.uk/gel</div>
+      </a>
+
+      <a class="brand-card" href="https://guidelines.hwp.harvard.edu/identity-guidelines" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #A51C30, #6B0018);">
+          <span class="card-initial">H</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Harvard University</div>
+          <div class="card-title">Graphic Identity Guidelines</div>
+          <div class="card-desc">Visual articulation of the Harvard graphic identity — covering the Veritas shield, crimson palette, official typefaces, and usage rules for University communications.</div>
+        </div>
+        <div class="card-url">guidelines.hwp.harvard.edu</div>
+      </a>
+
+      <a class="brand-card" href="https://brand.mit.edu/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #A31F34, #750016);">
+          <span class="card-initial">MIT</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">MIT</div>
+          <div class="card-title">MIT Brand Guide</div>
+          <div class="card-desc">MIT's modernised brand system features a simplified wordmark, vibrant colour palette, and simplified brand architecture for communicating the Institute's global impact.</div>
+        </div>
+        <div class="card-url">brand.mit.edu</div>
+      </a>
+
+      <a class="brand-card" href="https://brand.linkedin.com/en-us" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #0A66C2, #004499);">
+          <span class="card-initial">in</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">LinkedIn</div>
+          <div class="card-title">LinkedIn Brand Guidelines</div>
+          <div class="card-desc">Guides and downloadable assets for using the LinkedIn brand correctly — from the wordmark and logo mark to typography, blue colour palette, and icon usage.</div>
+        </div>
+        <div class="card-url">brand.linkedin.com</div>
+      </a>
+
+      <a class="brand-card" href="https://styleguide.audi.com/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #1a1a1a, #3a3a3a);">
+          <span class="card-initial">AUDI</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Audi</div>
+          <div class="card-title">Audi Style Guide</div>
+          <div class="card-desc">Audi's corporate identity portal defines the visual language that communicates innovation, precision engineering, and the Vorsprung durch Technik philosophy.</div>
+        </div>
+        <div class="card-url">styleguide.audi.com</div>
+      </a>
+
+      <a class="brand-card" href="https://foundation.wikimedia.org/wiki/Legal:Visual_identity_guidelines" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #3366CC, #1a3f99);">
+          <span class="card-initial">W</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Wikimedia Foundation</div>
+          <div class="card-title">Visual Identity Guidelines</div>
+          <div class="card-desc">Guidelines for authorised re-users to represent the Wikimedia Foundation's identity consistently with its mission to share free knowledge globally.</div>
+        </div>
+        <div class="card-url">foundation.wikimedia.org</div>
+      </a>
+
+      <a class="brand-card" href="https://brand.khanacademy.org/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #14BF96, #0d8a6a);">
+          <span class="card-initial">KA</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Khan Academy</div>
+          <div class="card-title">Brand Identity</div>
+          <div class="card-desc">Khan Academy's full brand kit — logos, fonts, photography, and illustration guides — built around the belief that anyone can learn anything, anywhere, for free.</div>
+        </div>
+        <div class="card-url">brand.khanacademy.org</div>
+      </a>
+
+      <a class="brand-card" href="https://www.pbs.org/brand" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #0054A4, #003377);">
+          <span class="card-initial">PBS</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">PBS</div>
+          <div class="card-title">PBS Brand Guidelines</div>
+          <div class="card-desc">PBS brand guidelines covering logo usage, the proprietary PBS Sans typeface, deep blue colour palette, and the warm, open visual language of American public media.</div>
+        </div>
+        <div class="card-url">pbs.org/brand</div>
+      </a>
+
+      <a class="brand-card" href="https://www.npr.org/series/682216264/npr-brand-guidelines/archive" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #1a1a1a, #444);">
+          <span class="card-initial">NPR</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">NPR</div>
+          <div class="card-title">NPR Brand Guidelines</div>
+          <div class="card-desc">NPR's official brand guidelines defining logos, typefaces, the NPR mission statement, and the visual and verbal identity of America's leading public radio broadcaster.</div>
+        </div>
+        <div class="card-url">npr.org/series/npr-brand-guidelines</div>
+      </a>
+
+      <a class="brand-card" href="https://identity.stanford.edu/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #8C1515, #5a0000);">
+          <span class="card-initial">SU</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Stanford University</div>
+          <div class="card-title">Stanford Identity Guide</div>
+          <div class="card-desc">Comprehensive identity guide with logo generation tools, cardinal red palette, typography standards, and guidelines for maintaining consistency across one of the world's leading research universities.</div>
+        </div>
+        <div class="card-url">identity.stanford.edu</div>
+      </a>
+
+      <a class="brand-card" href="https://www.brand.bosch.com/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #EA0016, #b30000);">
+          <span class="card-initial">BOSCH</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Bosch</div>
+          <div class="card-title">Bosch Brand Portal</div>
+          <div class="card-desc">The central Bosch brand hub — bringing together guidelines, assets, and the design system for a global technology leader built on engineering that improves everyday life.</div>
+        </div>
+        <div class="card-url">brand.bosch.com</div>
+      </a>
+
+      <a class="brand-card" href="https://www.nasa.gov/nasa-brand-center/brand-guidelines/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #0B3D91, #061f50);">
+          <span class="card-initial">NASA</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">NASA</div>
+          <div class="card-title">NASA Brand Guidelines</div>
+          <div class="card-desc">Official NASA Brand Guidelines providing standards for NASA's Insignia, logotype, and supporting graphics — issued under 14 CFR 1221 by the National Aeronautics and Space Administration.</div>
+        </div>
+        <div class="card-url">nasa.gov/nasa-brand-center</div>
+      </a>
+
+      <a class="brand-card" href="https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding-guidelines" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #FF0000, #cc0000);">
+          <span class="card-initial">Ae</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Adobe</div>
+          <div class="card-title">Adobe Branding Guidelines</div>
+          <div class="card-desc">Predefined guidelines from Adobe for developers using Adobe assets, product icons, and brand elements within Creative Cloud applications and marketplace integrations.</div>
+        </div>
+        <div class="card-url">developer.adobe.com/branding-guidelines</div>
+      </a>
+
+      <a class="brand-card" href="https://www.philips.com/a-w/about/innovation/ips/philips-general-trademark-use-guidelines.html" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #0B5ED7, #003f9e);">
+          <span class="card-initial">Philips</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Philips</div>
+          <div class="card-title">General Trademark Use Guidelines</div>
+          <div class="card-desc">Philips' official trademark and brand usage guidelines covering logo application, naming principles, and digital branding standards for partners and licensees worldwide.</div>
+        </div>
+        <div class="card-url">philips.com/trademark-use-guidelines</div>
+      </a>
+
+      <a class="brand-card" href="https://www.ted.com/participate/organize-a-local-tedx-event/tedx-organizer-guide/branding-promotions" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #EB0028, #aa001c);">
+          <span class="card-initial">TED</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">TED / TEDx</div>
+          <div class="card-title">Branding &amp; Promotions Guide</div>
+          <div class="card-desc">TED brand guidelines for TEDx organisers — covering TED Red (#EB0028), the Helvetica typeface, logo usage rules, and how to present the TED brand consistently at independently organised events.</div>
+        </div>
+        <div class="card-url">ted.com/participate/tedx-organizer-guide</div>
+      </a>
+
+      <a class="brand-card" href="https://mozilla.design/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #FF7139, #c94400);">
+          <span class="card-initial">Moz</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">Mozilla</div>
+          <div class="card-title">Mozilla Design</div>
+          <div class="card-desc">Mozilla's open design system and brand identity resources, reflecting the foundation's core values of transparency, openness, and advocacy for a healthier internet.</div>
+        </div>
+        <div class="card-url">mozilla.design</div>
+      </a>
+
+      <a class="brand-card" href="https://brandingstyleguides.com/guide/the-guardian/" target="_blank" rel="noopener">
+        <div class="card-header" style="background: linear-gradient(135deg, #005689, #003a5c);">
+          <span class="card-initial">G</span>
+        </div>
+        <div class="card-body">
+          <div class="card-brand">The Guardian</div>
+          <div class="card-title">Brand Guidelines</div>
+          <div class="card-desc">The Guardian's brand guidelines demonstrate the importance of the publication's design language — covering typography, colour theory, Guardian Egyptian typeface, and visual identity elements.</div>
+        </div>
+        <div class="card-url">brandingstyleguides.com/guide/the-guardian</div>
+      </a>
+
+    </div><!-- /.brand-grid -->
+  </div><!-- /.main -->
+
+  <footer class="page-footer">
+    Brand Guideline Archetypes directory &mdash; curated for educational reference.
+    All brand guides are the property of their respective organisations.
+  </footer>
+
+</body>
+</html>
